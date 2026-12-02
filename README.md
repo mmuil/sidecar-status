@@ -1,4 +1,4 @@
-# Sidecar Status
+# sidecar-status
 
 A macOS menu bar app that shows whether Sidecar (Mac → iPad as a display) is connected, and whether it runs over a **USB cable** or **wirelessly**.
 
@@ -31,7 +31,7 @@ lsof -nP -a -c SidecarRelay -iTCP -sTCP:ESTABLISHED   # peer fe80:<scope>::… �
 Requires macOS 14+ and Xcode (or the Swift toolchain).
 
 ```bash
-scripts/build-app.sh             # builds build/Sidecar Status.app
+scripts/build-app.sh             # builds build/sidecar-status.app
 scripts/build-app.sh --install   # also copies it to /Applications and starts it
 ```
 
@@ -40,7 +40,7 @@ The app is ad-hoc signed for local use. Turn on **Launch at Login** from its men
 Print the state from the command line (exit code 0 when connected, 1 when not):
 
 ```bash
-"/Applications/Sidecar Status.app/Contents/MacOS/SidecarStatus" --print
+/Applications/sidecar-status.app/Contents/MacOS/sidecar-status --print
 ```
 
 ## Develop
@@ -48,7 +48,7 @@ Print the state from the command line (exit code 0 when connected, 1 when not):
 ```bash
 swift build
 swift test
-swift run SidecarStatus --print
+swift run sidecar-status --print
 ```
 
 - `Sources/SidecarCore`: detection (`SidecarProbe`) and the pure decision logic (`LinkClassifier`), which is unit-tested.

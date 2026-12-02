@@ -20,7 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         loginItem.target = self
         menu.addItem(loginItem)
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Sidecar Status", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit sidecar-status", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         for item in menu.items where item.action == #selector(openDisplaySettings) { item.target = self }
         statusItem.menu = menu
 
@@ -71,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } catch {
             let alert = NSAlert(error: error)
             alert.messageText = "Couldn't change Launch at Login"
-            alert.informativeText = "\(error.localizedDescription)\n\nMove Sidecar Status to /Applications and try again."
+            alert.informativeText = "\(error.localizedDescription)\n\nMove sidecar-status to /Applications and try again."
             alert.runModal()
         }
         loginItem.state = service.status == .enabled ? .on : .off

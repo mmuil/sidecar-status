@@ -1,7 +1,7 @@
 import AppKit
 import SidecarCore
 
-// `SidecarStatus --print` prints the current state and exits (handy for scripts).
+// `sidecar-status --print` prints the current state and exits (handy for scripts).
 if CommandLine.arguments.contains("--print") {
     let state = MainActor.assumeIsolated { SidecarProbe.current() }
     print(state.summary)
