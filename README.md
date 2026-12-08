@@ -17,7 +17,7 @@ macOS has no public API for this, but Sidecar always runs over a network connect
 
 - `SidecarDisplayAgent` holds a TCP connection to the iPad only while a session is up. That, or a screen named "Sidecar Display", means Sidecar is active.
 - The connection goes to the iPad's link-local IPv6 address. The kernel embeds the interface index in that address, which identifies the link:
-  - `anri*` is the interface macOS creates for an iPad on a USB cable: **wired**.
+  - `anpi*` or `anri*`: **wired** (USB cable). `anpi0`–`anpi2` are the Mac's own USB-C ports, used when the iPad is plugged straight into one; `anri*` appears when the iPad is reached through the USB device stack.
   - `awdl0` (Apple Wireless Direct Link) or a Wi-Fi interface: **wireless**.
 
 The app reads the sockets with `libproc` (`proc_pidinfo` / `proc_pidfdinfo`); it needs no special permissions, and it polls every 2 seconds and refreshes immediately when displays change. The equivalent shell check:

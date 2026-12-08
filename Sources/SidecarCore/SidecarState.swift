@@ -1,6 +1,7 @@
 /// How a Sidecar session reaches the iPad.
 public enum SidecarLink: Equatable, Sendable {
-    /// USB cable (the `anri*` interface macOS creates for a cabled iPad).
+    /// USB cable: `anpi*` (an iPad plugged straight into one of the Mac's USB-C ports) or
+    /// `anri*` (an iPad reached through the USB device stack).
     case wired
     /// Peer-to-peer Wi-Fi (`awdl0`) or a Wi-Fi network interface.
     case wireless
@@ -34,7 +35,7 @@ public enum LinkClassifier {
         if interface.hasPrefix("awdl") || interface.hasPrefix("llw") || wifiInterfaces.contains(interface) {
             return .wireless
         }
-        if interface.hasPrefix("anri") || interface.hasPrefix("en") {
+        if interface.hasPrefix("anpi") || interface.hasPrefix("anri") || interface.hasPrefix("en") {
             return .wired
         }
         return .unknown

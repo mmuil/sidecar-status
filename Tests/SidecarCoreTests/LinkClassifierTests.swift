@@ -6,6 +6,7 @@ struct LinkClassifierTests {
 
     @Test(arguments: [
         ("anri1", SidecarLink.wired),
+        ("anpi0", .wired),
         ("en9", .wired),
         ("awdl0", .wireless),
         ("llw0", .wireless),
