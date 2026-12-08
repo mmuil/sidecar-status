@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: build and test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Build
+        run: swift build
+
+      - name: Test
+        run: swift test
+
+      - name: Build app bundle
+        run: |
+          scripts/build-app.sh
+          plutil -lint build/sidecar-status.app/Contents/Info.plist
+          codesign --verify --strict build/sidecar-status.app
+          ditto -c -k --keepParent build/sidecar-status.app build/sidecar-status.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sidecar-status-app
+          path: build/sidecar-status.zip
+          retention-days: 14

@@ -45,6 +45,8 @@ Print the state from the command line (exit code 0 when connected, 1 when not):
 
 ## Develop
 
+CI (GitHub Actions, `.github/workflows/ci.yml`) builds, runs the tests and builds the app bundle on every pull request and push to `main`; the zipped `.app` is kept as a workflow artifact.
+
 ```bash
 swift build
 swift test
